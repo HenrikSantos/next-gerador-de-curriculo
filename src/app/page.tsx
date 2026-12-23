@@ -38,6 +38,8 @@ export default function Home() {
   const [step,setStep]=useState(0);
   const [accent,setAccent]=useState("#276b60");
   const [ready,setReady]=useState(false);
+  const [year,setYear]=useState<number|null>(null);
+  useEffect(() => {setYear(new Date().getFullYear());},[]);
   const [attempt,setAttempt]=useState(false);
   const [exporting,setExporting]=useState(false);
   const [exportError,setExportError]=useState("");
@@ -98,6 +100,6 @@ export default function Home() {
         </div>
         <section className="preview-panel" ref={preview}><div className="preview-header"><div><p>PRÉVIA AO VIVO</p><h2>Seu currículo</h2></div><span className="live-badge"><span/> Atualizando</span></div><div className="preview-toolbar"><div className="swatches" aria-label="Cor de destaque">{["#276b60","#294d79","#75529c","#313b46"].map((c,i) => <button key={c} aria-label={["Verde","Azul","Roxo","Grafite"][i]} aria-pressed={accent===c} style={{ backgroundColor:c }} onClick={() => setAccent(c)}>{accent===c&&<CheckIcon/>}</button>)}</div><span className="format-pill">A4 · PDF</span></div><div className="paper-wrap"><ResumePreview data={data} accent={accent}/></div><div className="preview-footer"><button className="quiet-button" onClick={() => {if(validate())window.print();}}><FileTextIcon/> Imprimir</button><p>Layout limpo e legível. Pronto para compartilhar.</p></div>{exportError&&<p role="alert" className="error export-error">{exportError}</p>}</section>
       </div></main>
-    <footer className="site-footer">Feito para a próxima etapa da sua carreira. <span>Currículo Studio · Gratuito e privado</span></footer>
+    <footer className="site-footer"><span>© {year||""} Currículo Studio · Gratuito e privado</span><span>Desenvolvido por <a href="https://henriksantos.github.io/" target="_blank" rel="noopener noreferrer">Henrik Santos</a></span></footer>
   </div>;
 }
