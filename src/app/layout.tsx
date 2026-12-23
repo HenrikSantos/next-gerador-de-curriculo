@@ -1,33 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Gerador de currículo.",
-  description: "Feito com Next, tailwind, Shadcn, Zustand, zod, jest e Bun",
+  title: "Currículo Studio — Crie seu currículo profissional",
+  description: "Crie um currículo profissional com prévia ao vivo, personalização de cores e exportação gratuita em PDF. Seus dados permanecem no navegador.",
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }:Readonly<{children:React.ReactNode}>) {
+  return <html lang="pt-BR"><body>{children}</body></html>;
 }
